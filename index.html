@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Regis Keller, Tech Lead de chatbots e IA conversacional</title>
+    <meta name="description" content="Tech Lead de chatbots de WhatsApp para provedores de internet. LLM no lugar de menu fixo, agentes de IA com guardrails e tudo medido em mensagem real.">
+    <meta property="og:title" content="Regis Keller, Tech Lead de chatbots e IA conversacional">
+    <meta property="og:description" content="Bots de WhatsApp que entendem de primeira. Teste as demos no navegador.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://regiskeller1.github.io/">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" href="https://regiskeller1.github.io/">
+    <meta name="theme-color" content="#0a0d12">
+    <meta name="color-scheme" content="dark">
+    <meta name="darkreader-lock">
+    <link rel="apple-touch-icon" href="img/icone-180.png">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Regis Keller",
+        "jobTitle": "Tech Lead de chatbots",
+        "url": "https://regiskeller1.github.io/",
+        "sameAs": ["https://www.linkedin.com/in/regis-keller/", "https://github.com/regiskeller1"],
+        "knowsAbout": ["Chatbots", "IA conversacional", "LLM", "NLP", "WhatsApp", "WhatsApp Flows", "Agentes de IA", "JavaScript", "Node.js"]
+    }
+    </script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230a0d12'/><line x1='10' y1='12' x2='8' y2='4' stroke='%238c98a8' stroke-width='2' stroke-linecap='round'/><line x1='22' y1='12' x2='24' y2='4' stroke='%238c98a8' stroke-width='2' stroke-linecap='round'/><rect x='5' y='11' width='22' height='15' rx='6' fill='%23e9eef5'/><rect x='8' y='14' width='16' height='9' rx='4' fill='%230a0d12'/><rect x='11' y='16' width='3' height='5' rx='1.5' fill='%23ffb000'/><rect x='18' y='16' width='3' height='5' rx='1.5' fill='%23ffb000'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="ceu" aria-hidden="true">
+    <div class="estrelas"></div>
+    <div class="estrelas perto"></div>
+    <span class="nebulosa n1"></span>
+    <span class="nebulosa n2"></span>
+    <span class="nebulosa n3"></span>
+    <div class="grao"></div>
+</div>
+
+<!-- ===================== PING (acompanha a rolagem) ===================== -->
+<canvas class="robo-rastro" id="robo-rastro" aria-hidden="true"></canvas>
+
+<div class="robo" id="robo">
+    <div class="robo-fala" id="robo-fala" aria-hidden="true"></div>
+    <div class="robo-escala">
+        <div class="robo-entrada">
+            <div class="robo-flutua">
+                <span class="orbita orbita-1" aria-hidden="true"><i></i></span>
+                <span class="orbita orbita-2" aria-hidden="true"><i></i></span>
+                <span class="robo-feixe" aria-hidden="true"></span>
+                <span class="robo-zzz" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span>
+                <button class="robo-alvo" id="robo-alvo" type="button" aria-label="Conversar com o Ping, o roteador assistente" aria-controls="bit-chat" aria-expanded="false"></button>
+                <svg class="robo-svg" viewBox="0 0 200 270" width="200" height="270" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="r-casco" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#ffffff"/>
+                            <stop offset="0.55" stop-color="#e4e9f0"/>
+                            <stop offset="1" stop-color="#aab3c2"/>
+                        </linearGradient>
+                        <linearGradient id="r-metal" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0" stop-color="#8c97a8"/>
+                            <stop offset="0.5" stop-color="#d6dce6"/>
+                            <stop offset="1" stop-color="#7d8899"/>
+                        </linearGradient>
+                        <linearGradient id="r-visor" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#1a2130"/>
+                            <stop offset="1" stop-color="#06080c"/>
+                        </linearGradient>
+                        <linearGradient id="r-chama" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#ffffff"/>
+                            <stop offset="0.3" stop-color="#ffb000"/>
+                            <stop offset="0.75" stop-color="#8b7bff" stop-opacity="0.6"/>
+                            <stop offset="1" stop-color="#8b7bff" stop-opacity="0"/>
+                        </linearGradient>
+                        <radialGradient id="r-luz" cx="0.5" cy="0.5" r="0.5">
+                            <stop offset="0" stop-color="#ffe1a3"/>
+                            <stop offset="1" stop-color="#ffb000"/>
+                        </radialGradient>
+                        <radialGradient id="r-luz-ia" cx="0.5" cy="0.5" r="0.5">
+                            <stop offset="0" stop-color="#d9d3ff"/>
+                            <stop offset="1" stop-color="#8b7bff"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- propulsor: o sinal saindo por baixo -->
+                    <g class="r-chama">
+                        <path d="M86 196 Q100 266 114 196 Z" fill="url(#r-chama)"/>
+                        <path d="M93 196 Q100 232 107 196 Z" fill="#ffffff" opacity="0.85"/>
+                    </g>
+                    <path d="M82 180 L118 180 L112 198 L88 198 Z" fill="url(#r-metal)"/>
+
+                    <!-- braços: cabos de rede com o conector na ponta -->
+                    <g class="r-braco r-braco-e">
+                        <rect x="14" y="112" width="15" height="44" rx="7.5" fill="url(#r-casco)"/>
+                        <rect x="11" y="152" width="21" height="17" rx="4" fill="#cfd6e0"/>
+                        <path d="M15 164 v4 M19 164 v4 M23 164 v4 M27 164 v4" stroke="#ffb000" stroke-width="1.6"/>
+                    </g>
+                    <g class="r-braco r-braco-d">
+                        <rect x="171" y="112" width="15" height="44" rx="7.5" fill="url(#r-casco)"/>
+                        <rect x="168" y="152" width="21" height="17" rx="4" fill="#cfd6e0"/>
+                        <path d="M172 164 v4 M176 164 v4 M180 164 v4 M184 164 v4" stroke="#ffb000" stroke-width="1.6"/>
+                    </g>
+
+                    <!-- cabeça: o roteador inteiro -->
+                    <g class="r-cabeca">
+                        <!-- antenas: âmbar é o sinal, violeta é a IA -->
+                        <line x1="62" y1="70" x2="48" y2="24" stroke="#b9c2cf" stroke-width="4.5" stroke-linecap="round"/>
+                        <line x1="138" y1="70" x2="152" y2="24" stroke="#b9c2cf" stroke-width="4.5" stroke-linecap="round"/>
+                        <circle class="r-antena" cx="47" cy="19" r="7.5" fill="url(#r-luz)"/>
+                        <circle class="r-antena r-antena-ia" cx="153" cy="19" r="7.5" fill="url(#r-luz-ia)"/>
+
+                        <rect x="28" y="62" width="144" height="122" rx="40" fill="url(#r-casco)"/>
+                        <path d="M44 78 Q100 66 156 78" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.8"/>
+                        <rect x="44" y="86" width="112" height="68" rx="26" fill="url(#r-visor)"/>
+                        <path d="M58 96 Q76 90 96 92" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.22" stroke-linecap="round"/>
+
+                        <g class="r-olhos">
+                            <rect class="r-olho" x="70" y="104" width="16" height="24" rx="8" fill="#ffb000"/>
+                            <rect class="r-olho" x="114" y="104" width="16" height="24" rx="8" fill="#ffb000"/>
+                        </g>
+                        <!-- olhos por emoção -->
+                        <g class="r-olhos-feliz">
+                            <path d="M68 124 Q78 106 88 124" stroke="#ffb000" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+                            <path d="M112 124 Q122 106 132 124" stroke="#ffb000" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+                        </g>
+                        <g class="r-olhos-tonto">
+                            <path class="r-espiral" d="M78 116 m-1.5 0 a1.5 1.5 0 1 1 3 0 a3.5 3.5 0 1 1 -7 0 a5.5 5.5 0 1 1 11 0 a7.5 7.5 0 1 1 -15 0" stroke="#ffb000" stroke-width="2.6" fill="none"/>
+                            <path class="r-espiral" d="M122 116 m-1.5 0 a1.5 1.5 0 1 1 3 0 a3.5 3.5 0 1 1 -7 0 a5.5 5.5 0 1 1 11 0 a7.5 7.5 0 1 1 -15 0" stroke="#ffb000" stroke-width="2.6" fill="none"/>
+                        </g>
+                        <g class="r-olhos-dormindo">
+                            <path d="M68 118 Q78 126 88 118" stroke="#ffb000" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7"/>
+                            <path d="M112 118 Q122 126 132 118" stroke="#ffb000" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7"/>
+                        </g>
+                        <path class="r-boca" d="M91 139 Q100 145 109 139" stroke="#ffb000" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+                        <ellipse class="r-boca-o" cx="100" cy="141.5" rx="4.5" ry="5.5" stroke="#ffb000" stroke-width="3" fill="none"/>
+
+                        <!-- LEDs de status no corpo -->
+                        <g class="r-peito">
+                            <circle cx="78" cy="168" r="3.6" fill="#34d399"/>
+                            <circle cx="92" cy="168" r="3.6" fill="#ffb000"/>
+                            <circle cx="106" cy="168" r="3.6" fill="#8b7bff"/>
+                            <circle cx="120" cy="168" r="3.6" fill="#34d399"/>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== CHAT COM O PING ===================== -->
+<section class="bit-chat" id="bit-chat" role="dialog" aria-label="Conversa com o Ping, o roteador assistente" hidden>
+    <header class="bit-topo">
+        <div class="bit-avatar" aria-hidden="true">
+            <svg viewBox="0 0 40 32" width="40" height="32">
+                <line x1="12" y1="9" x2="9" y2="2" stroke="#8c98a8" stroke-width="2" stroke-linecap="round"/>
+                <line x1="28" y1="9" x2="31" y2="2" stroke="#8c98a8" stroke-width="2" stroke-linecap="round"/>
+                <rect x="3" y="8" width="34" height="22" rx="9" fill="#eef1f6"/>
+                <rect x="8" y="12" width="24" height="14" rx="6" fill="#0a0d12"/>
+                <rect x="13" y="15" width="4" height="7" rx="2" fill="#ffb000"/>
+                <rect x="23" y="15" width="4" height="7" rx="2" fill="#ffb000"/>
+            </svg>
+        </div>
+        <div class="bit-nome">
+            <strong>Ping</strong>
+            <small id="bit-status">roteador assistente do Regis</small>
+        </div>
+        <button class="bit-fechar" id="bit-fechar" type="button" aria-label="Fechar conversa">✕</button>
+    </header>
+    <div class="bit-conversa" id="bit-conversa" aria-live="polite"></div>
+    <div class="bit-sugestoes" id="bit-sugestoes"></div>
+    <form class="bit-entrada" id="bit-form" autocomplete="off">
+        <input id="bit-input" type="text" placeholder="Pergunte alguma coisa" maxlength="140" aria-label="Mensagem para o Ping">
+        <button type="submit" aria-label="Enviar">➤</button>
+    </form>
+</section>
+
+<header class="topo">
+    <a class="marca" href="#inicio">regis<span>.</span>keller</a>
+    <p class="topo-status" aria-hidden="true"><i></i>online · centenas de provedores</p>
+    <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#nasce">História</a>
+        <a href="#demos">Lab</a>
+        <a href="#comunicacao">Liderança</a>
+        <a href="#cases">Cases</a>
+        <button class="som" id="som" type="button" aria-pressed="false" aria-label="Ligar os sons do site" title="Sons do site">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/>
+                <path class="som-onda" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                <path class="som-mudo" d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+        </button>
+        <a class="nav-contato" href="https://www.linkedin.com/in/regis-keller/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+</header>
+
+<main id="conteudo">
+
+    <!-- ===================== INÍCIO ===================== -->
+    <section id="inicio" class="hero" data-robo-fala="Oi! Eu sou o Ping. Desce comigo?">
+        <div class="hero-conteudo">
+            <p class="rotulo">Regis Keller · Tech Lead de chatbots</p>
+            <h1 id="titulo">Do menu fixo ao <em>“em que posso ajudar?”</em></h1>
+            <p class="hero-texto">Lidero 8 devs nos bots de WhatsApp que atendem e vendem para <strong>centenas de provedores de internet</strong>. Troco menu e NLP clássico por LLM medindo com mensagem real, e coloco agentes de IA no time com guardrails.</p>
+            <div class="hero-acoes">
+                <a class="botao botao-cheio" href="#demos">Testar o bot</a>
+                <a class="botao" href="#cases">Ver os cases</a>
+            </div>
+        </div>
+        <a class="rolar-dica" href="#manifesto" aria-label="Descer para o conteúdo"></a>
+    </section>
+
+    <!-- ===================== MANIFESTO ===================== -->
+    <section id="manifesto" class="manifesto" data-robo-fala="Lê comigo.">
+        <div class="manifesto-palco">
+            <p class="manifesto-frase" id="manifesto-frase">Bot bom não te obriga a escolher a opção 3. Ele entende o que você escreveu, resolve no primeiro contato e sabe a hora de <em>chamar uma pessoa.</em></p>
+        </div>
+    </section>
+
+    <!-- ===================== SOBRE ===================== -->
+    <section id="sobre" class="secao folha" data-camada data-robo-fala="Peguei o perfil dele!">
+        <div class="sobre">
+            <div class="sobre-texto">
+                <h2>Sobre mim</h2>
+                <p>
+                    Comecei como estagiário de chatbot e hoje sou <strong>Tech Lead na Mundiale</strong>, BSP oficial do WhatsApp,
+                    onde passei por júnior, pleno e sênior. Cuido dos bots que atendem e vendem para centenas de provedores de internet.
+                </p>
+                <p>
+                    Meu foco agora é IA aplicada a atendimento: trocar o "digite 1, 2 ou 3" por "em que posso ajudar?" e usar
+                    agentes de IA no time com regras claras. Meu agente que documenta bots venceu o <strong>Mund IA</strong>,
+                    o programa de inovação com IA da empresa.
+                </p>
+                <p class="sobre-dica">Abra as chaves do objeto para ver os detalhes.</p>
+            </div>
+
+            <div class="perfil" id="perfil" aria-label="Meu perfil em forma de objeto JavaScript"></div>
+        </div>
+    </section>
+
+    <!-- ===================== COMO UM BOT APRENDE A ENTENDER ===================== -->
+    <section id="nasce" class="nasce" data-robo-fala="Agora eu conto a história!" aria-labelledby="nasce-titulo">
+        <div class="nasce-palco">
+            <div class="nasce-cabeca">
+                <h2 id="nasce-titulo">Como um bot aprende a entender</h2>
+                <p class="nasce-dica">Role devagar. Cada etapa se monta na sua frente.</p>
+            </div>
+
+            <div class="nasce-janela" id="nasce-janela">
+                <div class="nasce-trilho" id="nasce-trilho">
+
+                    <!-- 01 -->
+                    <article class="cena" data-fala="Primeiro, ler.">
+                        <div class="cena-texto">
+                            <span class="cena-num">01</span>
+                            <h3>Primeiro, leio mensagem real.</h3>
+                            <p>Não o que a gente acha que o cliente escreve. O que ele escreve de verdade.</p>
+                        </div>
+                        <div class="cena-visual v-bolhas">
+                            <p class="vb" data-em="0" style="--r:-3deg">a net caiu de novo</p>
+                            <p class="vb" data-em=".14" style="--r:2deg">me manda o boleto</p>
+                            <p class="vb" data-em=".28" style="--r:-1deg">1</p>
+                            <p class="vb" data-em=".42" style="--r:3deg">mudei de casa, e agora?</p>
+                            <p class="vb vb-grita" data-em=".56" style="--r:-2deg">JÁ PAGUEI E CORTARAM</p>
+                            <p class="v-carimbo" data-em=".74">11.600 mensagens · 278 operações</p>
+                        </div>
+                    </article>
+
+                    <!-- 02 -->
+                    <article class="cena" data-fala="Achei os erros!">
+                        <div class="cena-texto">
+                            <span class="cena-num">02</span>
+                            <h3>Acho onde o NLP erra.</h3>
+                            <p>Resposta de menu virando reclamação. Palavra forte de outro assunto ganhando a frase inteira.</p>
+                        </div>
+                        <div class="cena-visual v-conversa">
+                            <p class="vb vb-dir" data-em="0">1</p>
+                            <p class="vm-bot" data-em=".16">NLP clássico: reclamação · 0.38 ✗</p>
+                            <p class="vb vb-dir" data-em=".32">a net caiu e eu já paguei</p>
+                            <p class="vm-bot" data-em=".48">NLP clássico: financeiro · 0.61 ✗</p>
+                            <p class="vc-entrou" data-em=".66"><span>!</span>e rótulos errados na base de treino</p>
+                        </div>
+                    </article>
+
+                    <!-- 03 -->
+                    <article class="cena" data-fala="Poucos exemplos!">
+                        <div class="cena-texto">
+                            <span class="cena-num">03</span>
+                            <h3>Troco 3.800 frases por poucos exemplos.</h3>
+                            <p>LLM com few-shot, o contexto da conversa e a resposta em JSON. 31 intenções.</p>
+                        </div>
+                        <div class="cena-visual v-mapa">
+                            <svg viewBox="0 0 520 330" aria-hidden="true">
+                                <path data-em=".16" d="M150 165 C175 165 175 165 200 165"/>
+                                <path data-em=".34" d="M330 165 C350 165 350 60 370 60"/>
+                                <path data-em=".44" d="M330 165 C350 165 350 165 370 165"/>
+                                <path data-em=".54" d="M330 165 C350 165 350 270 370 270"/>
+                            </svg>
+                            <span class="vbl" data-em="0" style="left:4%;top:41%">Mensagem</span>
+                            <span class="vbl vbl-ia" data-em=".2" style="left:38.5%;top:41%">LLM</span>
+                            <span class="vbl" data-em=".4" style="left:71%;top:9%">Suporte</span>
+                            <span class="vbl" data-em=".5" style="left:71%;top:41%">Financeiro</span>
+                            <span class="vbl" data-em=".6" style="left:71%;top:73%">Vendas</span>
+                        </div>
+                    </article>
+
+                    <!-- 04 -->
+                    <article class="cena" data-fala="Direto ao assunto!">
+                        <div class="cena-texto">
+                            <span class="cena-num">04</span>
+                            <h3>Pergunto o assunto logo de cara.</h3>
+                            <p>Sem menu de perfil: a primeira mensagem já diz o caminho, e quem já é conhecido pula o CPF.</p>
+                        </div>
+                        <div class="cena-visual v-rastreio">
+                            <p class="vb vb-dir" data-em="0">minha internet tá lenta</p>
+                            <p class="vr-busca" data-em=".16"><i></i>lendo o assunto e o contrato</p>
+                            <div class="vr-cartao" data-em=".3">
+                                <p class="vr-titulo">Contrato 2041 <span>Fibra 500 Mega</span></p>
+                                <ol class="vr-etapas">
+                                    <li data-em=".42">Assunto: suporte</li>
+                                    <li data-em=".56">Contrato reconhecido</li>
+                                    <li data-em=".7">Diagnóstico iniciado</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 05 -->
+                    <article class="cena" data-fala="Sem aprovação, não grava!">
+                        <div class="cena-texto">
+                            <span class="cena-num">05</span>
+                            <h3>Guardrails antes de produção.</h3>
+                            <p>Agente de IA ajuda o time todo dia, mas não grava em produção sem autorização, não vaza chave e deixa trilha de tudo.</p>
+                        </div>
+                        <div class="cena-visual v-conversa">
+                            <p class="vb vb-dir" data-em="0">agente: vou alterar o bot da operação 112</p>
+                            <p class="vm-bot" data-em=".16">hook: bloqueado · produção sem autorização</p>
+                            <p class="vb vb-dir" data-em=".32">agente: rodando em teste primeiro</p>
+                            <p class="vm-bot" data-em=".48">teste ok · backup salvo · aguardando aprovação</p>
+                            <p class="vc-entrou" data-em=".66"><span>R</span>Regis aprovou a alteração</p>
+                        </div>
+                    </article>
+
+                    <!-- 06 -->
+                    <article class="cena" data-fala="Medindo tudo!">
+                        <div class="cena-texto">
+                            <span class="cena-num">06</span>
+                            <h3>Meço e acompanho.</h3>
+                            <p>Grafana para os erros, FCR para saber se resolveu e pesquisa para ouvir o cliente.</p>
+                        </div>
+                        <div class="cena-visual v-numeros">
+                            <p class="vn-grande" data-em="0"><b data-conta="3">0</b><span>dias para zerar os erros 4xx/5xx dos bots</span></p>
+                            <div class="vn-barras">
+                                <p data-em=".3" style="--v:1"><span>mensagens reais</span><i></i><b>11.600</b></p>
+                                <p data-em=".42" style="--v:.62"><span>operações</span><i></i><b>278</b></p>
+                                <p data-em=".54" style="--v:.3"><span>intenções</span><i></i><b>31</b></p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- fim -->
+                    <article class="cena cena-final">
+                        <div class="cena-texto">
+                            <h3>Quer ver na prática?</h3>
+                            <p>O bot de um provedor fictício está logo abaixo. Escreve do seu jeito.</p>
+                            <button class="botao botao-cheio" type="button" data-guiar="demo-loja">Testar o bot</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <ol class="nasce-linha" id="nasce-linha" aria-hidden="true">
+                <li>Ler</li>
+                <li>Erros</li>
+                <li>LLM</li>
+                <li>Assunto</li>
+                <li>Guardrails</li>
+                <li>Medir</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ===================== LAB (DEMOS) ===================== -->
+    <section id="demos" class="secao" data-robo-fala="Testa aí, eu espero.">
+        <div class="secao-cabeca" data-camada>
+            <h2>Teste aqui mesmo</h2>
+            <p class="secao-texto">Três demos de um provedor fictício, a Fibra Ipê. Rodam no seu navegador e nada é enviado para lugar nenhum.</p>
+        </div>
+
+        <!-- Demo 1: bot do provedor -->
+        <div class="demo" id="demo-loja" data-camada>
+            <div class="demo-info">
+                <h3>Bot de atendimento de um provedor</h3>
+                <p>
+                    Escreva do seu jeito, como <em>"a net caiu e eu já paguei"</em> ou <em>"mudei de casa"</em>. No log, você vê como
+                    um NLP clássico e um LLM leriam a mesma frase. As duas leituras são regras que imitam o que eu medi em mensagens reais.
+                </p>
+            </div>
+
+            <div class="demo-palco">
+                <div class="celular">
+                    <div class="cel-topo">
+                        <div class="cel-avatar">FI</div>
+                        <div>
+                            <strong>Fibra Ipê</strong>
+                            <small id="chat-status">online</small>
+                        </div>
+                        <button class="cel-reiniciar" id="chat-reiniciar" title="Recomeçar a conversa" aria-label="Recomeçar a conversa">↺</button>
+                    </div>
+                    <div class="cel-conversa" id="chat-conversa"></div>
+                    <div class="cel-sugestoes" id="chat-sugestoes"></div>
+                    <form class="cel-entrada" id="chat-form" autocomplete="off">
+                        <input id="chat-input" type="text" placeholder="Mensagem" maxlength="120" aria-label="Mensagem para o bot">
+                        <button type="submit" aria-label="Enviar">➤</button>
+                    </form>
+                </div>
+
+                <div class="bastidor">
+                    <div class="bastidor-bloco">
+                        <p class="bastidor-titulo">Por onde a conversa passou</p>
+                        <svg id="mapa" viewBox="0 0 660 330" role="img" aria-label="Mapa do fluxo do bot"></svg>
+                    </div>
+                    <div class="bastidor-bloco">
+                        <p class="bastidor-titulo">O que o bot fez <button class="limpar" id="log-limpar">limpar</button></p>
+                        <div class="log" id="log"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo 2: WhatsApp Flow -->
+        <div class="demo" id="demo-flow" data-camada>
+            <div class="demo-info">
+                <h3>Troca de vencimento com WhatsApp Flow</h3>
+                <p>
+                    Um formulário que abre dentro do próprio WhatsApp, de propósito sem integração: o pedido chega pronto para o
+                    financeiro e dá para medir se o cliente usa antes de automatizar.
+                </p>
+            </div>
+
+            <div class="demo-palco">
+                <div class="celular">
+                    <div class="cel-topo">
+                        <div class="cel-avatar">FI</div>
+                        <div>
+                            <strong>Fibra Ipê</strong>
+                            <small>online</small>
+                        </div>
+                        <button class="cel-reiniciar" id="flow-reiniciar" title="Recomeçar" aria-label="Recomeçar">↺</button>
+                    </div>
+                    <div class="cel-conversa" id="flow-conversa"></div>
+                    <div class="flow-folha" id="flow-folha" hidden>
+                        <div class="flow-cabeca">
+                            <button id="flow-voltar" aria-label="Fechar">✕</button>
+                            <strong id="flow-titulo"></strong>
+                            <span></span>
+                        </div>
+                        <div class="flow-corpo" id="flow-corpo"></div>
+                        <div class="flow-rodape" id="flow-rodape"></div>
+                    </div>
+                </div>
+
+                <div class="bastidor">
+                    <div class="bastidor-bloco resumo" id="resumo">
+                        <p class="bastidor-titulo">O que chega para o financeiro</p>
+                        <ol class="etapas" id="etapas" aria-label="Telas do formulário">
+                            <li>Dia</li>
+                            <li>Motivo</li>
+                            <li>Confirmar</li>
+                        </ol>
+                        <dl class="ficha" id="ficha"></dl>
+                        <p class="resumo-nota" id="resumo-nota">Toque em <strong>Alterar vencimento</strong> no celular para começar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo 3: o agente do Mund IA -->
+        <div class="demo" id="demo-agente" data-camada>
+            <div class="demo-info">
+                <h3>O agente que documenta o bot <span class="selo-ia">vencedor do Mund IA</span></h3>
+                <p>
+                    Ele lê o que mudou no builder e escreve a documentação: o que o script novo faz, a requisição nova com exemplos
+                    de status code e response, e cada bloco, condição e ação alterados. Escolha uma alteração e gere.
+                </p>
+            </div>
+
+            <div class="agente">
+                <div class="agente-painel">
+                    <p class="bastidor-titulo">O que mudou no builder</p>
+                    <div class="agente-abas" id="agente-abas"></div>
+                    <div class="diff" id="agente-diff"></div>
+                    <button class="botao botao-cheio agente-gerar" id="agente-gerar" type="button">Gerar documentação</button>
+                </div>
+                <div class="agente-painel agente-saida">
+                    <p class="bastidor-titulo">Documentação <span class="agente-estado" id="agente-estado">agente pronto</span></p>
+                    <div class="doc-gerada" id="agente-doc" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== LIDERANÇA ===================== -->
+    <section id="comunicacao" class="comunica" data-robo-fala="Ele lidera assim." aria-labelledby="comunica-titulo">
+        <div class="comunica-palco">
+            <div class="comunica-texto">
+                <h2 id="comunica-titulo">Liderar é deixar o time andar sozinho</h2>
+                <p class="comunica-intro">Com 8 devs em 4 times, eu não posso ser o gargalo. Trabalho isso em três frentes:</p>
+
+                <ol class="frentes" id="frentes">
+                    <li class="frente">
+                        <button type="button" data-frente="0" aria-pressed="true">
+                            <span class="frente-num">01</span>
+                            <strong>Com o time</strong>
+                            <small>Desafios de JavaScript com casos reais e code review que ensina.</small>
+                        </button>
+                    </li>
+                    <li class="frente">
+                        <button type="button" data-frente="1" aria-pressed="false">
+                            <span class="frente-num">02</span>
+                            <strong>Na documentação</strong>
+                            <small>Toda mudança registrada: o quê, por quê e como desfazer.</small>
+                        </button>
+                    </li>
+                    <li class="frente">
+                        <button type="button" data-frente="2" aria-pressed="false">
+                            <span class="frente-num">03</span>
+                            <strong>Com a IA</strong>
+                            <small>Agentes que já seguem o padrão do time, com guardrails.</small>
+                        </button>
+                    </li>
+                </ol>
+
+                <p class="comunica-resultado" id="comunica-resultado">
+                    Resultado: gente nova produz rápido, ninguém precisa de mim para desfazer algo e a IA acelera sem assustar.
+                </p>
+            </div>
+
+            <div class="comunica-telas" id="comunica-telas">
+                <!-- 01: time -->
+                <div class="ctela atual" data-tela="0" role="group" aria-label="Exemplo: conversa com um dev do time">
+                    <div class="ctela-topo">
+                        <span class="ctela-avatar">#</span>
+                        <div><strong>time-bots</strong><small>conversa com o time</small></div>
+                    </div>
+                    <ol class="ctela-conversa">
+                        <li class="cm cm-cliente" data-em="0"><i>Dev</i>Como pego o plano que o cliente escolheu pelo número?</li>
+                        <li class="cm cm-eu" data-em=".2" data-atitude="ensino com desafio">Virou o desafio da semana: lista de planos, o cliente digita 2, você acha com map + find.</li>
+                        <li class="cm cm-cliente" data-em=".4"><i>Dev</i>Fiz! E se ele escrever "o de 500"?</li>
+                        <li class="cm cm-eu" data-em=".6" data-atitude="review que ensina">Boa. Agora tenta com filter e some. Te mando o review.</li>
+                    </ol>
+                </div>
+
+                <!-- 02: documentação -->
+                <div class="ctela ctela-doc" data-tela="1" role="group" aria-label="Exemplo: registro de uma alteração">
+                    <div class="doc-topo">
+                        <span class="doc-icone" aria-hidden="true"></span>
+                        <strong>Registro de alteração</strong>
+                        <small>bot de atendimento</small>
+                    </div>
+                    <div class="doc-corpo">
+                        <h3 data-em="0">O que mudou</h3>
+                        <ul>
+                            <li data-em=".1">Greeting pergunta o assunto direto</li>
+                            <li data-em=".18">Menu antigo desligado, não apagado</li>
+                            <li data-em=".26">Atalho do CPF para quem já é conhecido</li>
+                        </ul>
+                        <h3 data-em=".38">Por quê e como voltar</h3>
+                        <p class="doc-linha" data-em=".46"><b>Por quê</b>Menos passos até resolver (FCR).</p>
+                        <p class="doc-linha" data-em=".54"><b>Desfazer</b>Religar a saída para o menu antigo.</p>
+                        <p class="doc-carimbo" data-em=".7">o quê, por quê e como desfazer</p>
+                    </div>
+                </div>
+
+                <!-- 03: IA -->
+                <div class="ctela" data-tela="2" role="group" aria-label="Exemplo: agente de IA trabalhando com o time">
+                    <div class="ctela-topo">
+                        <span class="ctela-avatar ctela-avatar-ia">IA</span>
+                        <div><strong>agente do time</strong><small>Claude Code com guardrails</small></div>
+                    </div>
+                    <ol class="ctela-conversa">
+                        <li class="cm cm-cliente" data-em="0"><i>Dev</i>Dá para o agente trocar a fraseologia em todas as operações?</li>
+                        <li class="cm cm-eu" data-em=".2" data-atitude="IA com limite claro">Dá. O hook bloqueia produção sem autorização, então ele roda em teste primeiro.</li>
+                        <li class="cm cm-cliente" data-em=".4"><i>Agente</i>Teste ok em 3 operações. Backup salvo. Posso seguir?</li>
+                        <li class="cm cm-eu" data-em=".6" data-atitude="eu aprovo o que vai para produção">Segue em etapas. Se der erro, reverte pelo backup.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CASES ===================== -->
+    <section id="cases" class="secao folha" data-camada data-robo-fala="Olha o que ele já fez!">
+        <div class="secao-cabeca">
+            <h2>Cases</h2>
+            <p class="secao-texto">
+                O que eu fiz na Mundiale, sem nenhum dado de cliente. Do agente premiado à migração de ambiente,
+                com o meu papel em cada um.
+            </p>
+        </div>
+
+        <div class="cases">
+            <article class="case case-destaque inclina">
+                <span class="case-tag tag-ia">IA · premiado</span>
+                <h3>Agente que documenta o bot</h3>
+                <p>Alteração no builder virava documentação manual, ou nenhuma. O agente lê o que mudou e escreve a doc: o que o script novo faz, a requisição com exemplos de status code e response, e cada bloco, condição e ação alterados.</p>
+                <p class="case-papel"><b>Meu papel</b>Ideia e desenvolvimento. Venceu a 2ª edição do Mund IA.</p>
+                <ul class="case-stack"><li>LLM</li><li>Agentes de IA</li><li>JSON</li><li>Node.js</li></ul>
+                <a class="case-link" href="#demo-agente">Ver a demo</a>
+            </article>
+
+            <article class="case case-destaque inclina">
+                <span class="case-tag tag-ia">IA</span>
+                <h3>Do menu fixo ao "em que posso ajudar?"</h3>
+                <p>O greeting obrigava o cliente a escolher um perfil e se identificar antes de dizer o que queria. Medi a troca do NLP clássico (cerca de 3.800 frases por intenção) por LLM com few-shot, structured output e contexto em 11.600 mensagens reais de 278 operações e 31 intenções. E o greeting passou a perguntar o assunto direto, com atalho para quem já é conhecido.</p>
+                <p class="case-papel"><b>Meu papel</b>Análise, proposta de migração e desenvolvimento do novo greeting.</p>
+                <ul class="case-stack"><li>LLM</li><li>Few-shot</li><li>Structured output</li><li>NLP</li></ul>
+                <a class="case-link" href="#demo-loja">Ver a demo</a>
+            </article>
+
+            <article class="case case-destaque inclina">
+                <span class="case-tag tag-ia">IA</span>
+                <h3>Guardrails para agentes de IA no time</h3>
+                <p>Agentes de IA aceleram o time, mas não podem gravar em produção por engano. Criei hooks que bloqueiam escrita em produção sem autorização, impedem vazamento de chaves, mascaram dados de clientes e registram trilha de auditoria. Mais subagentes de leitura e de execução, skills por tarefa e testes que validam cada uma.</p>
+                <p class="case-papel"><b>Meu papel</b>Desenho e implementação do ambiente do time.</p>
+                <ul class="case-stack"><li>Claude Code</li><li>Hooks</li><li>Subagentes</li><li>Testes</li></ul>
+            </article>
+
+            <article class="case inclina">
+                <span class="case-tag tag-escala">Escala</span>
+                <h3>Otimização da base inteira</h3>
+                <p>Refatoramos os fluxos de financeiro, suporte, serviços e identificação para enxugar a fraseologia. Para levar isso a cerca de 2.475 operações, fiz uma ferramenta em Node.js de alteração em massa via API: rollout em etapas, backup automático, DE/PARA, verificação depois de gravar e reversão.</p>
+                <p class="case-papel"><b>Meu papel</b>Ferramenta de deploy em massa e condução técnica da refatoração.</p>
+                <ul class="case-stack"><li>Node.js</li><li>APIs REST</li><li>Rollout</li></ul>
+            </article>
+
+            <article class="case inclina">
+                <span class="case-tag tag-qualidade">Qualidade</span>
+                <h3>Erros zerados em 3 dias</h3>
+                <p>Os bots acumulavam erros HTTP 4xx e 5xx sem dono. Automatizei a identificação e a correção com Grafana: erros zerados em 3 dias e triagem diária automática.</p>
+                <p class="case-papel"><b>Meu papel</b>Automação da triagem e correções.</p>
+                <ul class="case-stack"><li>Grafana</li><li>Observabilidade</li></ul>
+            </article>
+
+            <article class="case inclina">
+                <span class="case-tag tag-escala">Escala</span>
+                <h3>Migração do Growth para o SaaS</h3>
+                <p>Centenas de operações (PF e PJ) saíram do ambiente legado para o SaaS multitenancy, mantendo as regras de negócio e com experiência igual ou melhor. Antes disso, migrei o template de chatbot, base de dezenas de bots, para um ambiente mais robusto.</p>
+                <p class="case-papel"><b>Meu papel</b>Mapeamento, configuração do bot e das regras comerciais, virada para produção e ajustes no dia da migração.</p>
+                <ul class="case-stack"><li>Multitenancy</li><li>Migração</li></ul>
+            </article>
+
+            <article class="case inclina">
+                <span class="case-tag tag-produto">Produto</span>
+                <h3>Fatura em 2 inputs, com Pix</h3>
+                <p>Fluxo com IA/NLP que entrega a fatura com apenas 2 mensagens do cliente e, em seguida, o Pix copia e cola gerado na hora, sem sair da conversa.</p>
+                <p class="case-papel"><b>Meu papel</b>Desenvolvimento.</p>
+                <ul class="case-stack"><li>NLP</li><li>APIs REST</li><li>Pix</li></ul>
+                <a class="case-link" href="#demo-loja">Ver a demo</a>
+            </article>
+
+            <article class="case inclina">
+                <span class="case-tag tag-ia">IA · A/B</span>
+                <h3>Foto do documento no lugar da digitação</h3>
+                <p>Começou como teste A/B: pedir a foto do documento para a IA extrair os dados e fazer menos perguntas no cadastro. Virou o OCR de CPF e RG no fluxo de vendas: o bot lê a foto, mostra o que extraiu e pede confirmação.</p>
+                <p class="case-papel"><b>Meu papel</b>No A/B, o fluxo do teste. No OCR, a validação do envio do documento no bot e o code review.</p>
+                <ul class="case-stack"><li>OCR</li><li>Teste A/B</li><li>IA</li></ul>
+            </article>
+
+            <article class="case inclina">
+                <span class="case-tag tag-produto">Produto</span>
+                <h3>Mudança de endereço ponta a ponta</h3>
+                <p>O bot coleta o novo endereço, consulta a viabilidade técnica pela API, cria a ordem de serviço e agenda a visita, sem precisar de atendente.</p>
+                <p class="case-papel"><b>Meu papel</b>Moqups do fluxo, code review e acompanhamento em produção.</p>
+                <ul class="case-stack"><li>APIs REST</li><li>UX conversacional</li></ul>
+                <a class="case-link" href="#demo-loja">Ver a demo</a>
+            </article>
+
+            <article class="case inclina">
+                <span class="case-tag tag-produto">Produto</span>
+                <h3>Troca de vencimento com WhatsApp Flows</h3>
+                <p>Jornada de troca de vencimento num WhatsApp Flow, de propósito sem API: primeiro medir se o cliente usa, depois automatizar.</p>
+                <p class="case-papel"><b>Meu papel</b>Desenvolvimento.</p>
+                <ul class="case-stack"><li>WhatsApp Flows</li><li>MVP</li></ul>
+                <a class="case-link" href="#demo-flow">Ver a demo</a>
+            </article>
+
+            <article class="case inclina">
+                <span class="case-tag tag-produto">Produto</span>
+                <h3>Transbordo dinâmico em cascata</h3>
+                <p>Quando o cliente precisa de gente, o bot procura agente logado em tempo real: fila de origem, fila padrão, fila da operação parceira e, só no fim, a mensagem de indisponibilidade.</p>
+                <p class="case-papel"><b>Meu papel</b>Desenvolvimento.</p>
+                <ul class="case-stack"><li>Roteamento</li><li>APIs REST</li></ul>
+            </article>
+
+            <article class="case inclina">
+                <span class="case-tag tag-produto">Produto</span>
+                <h3>Pesquisa de satisfação que vira ação</h3>
+                <p>Pesquisa depois do atendimento e depois da ordem de serviço, integrada ao ERP do provedor para abrir e fechar protocolos. Quem responde "ruim" vai direto para a ouvidoria.</p>
+                <p class="case-papel"><b>Meu papel</b>Desenvolvimento e integração.</p>
+                <ul class="case-stack"><li>NPS</li><li>Integração com ERP</li></ul>
+            </article>
+
+            <article class="case inclina">
+                <span class="case-tag tag-ia">IA</span>
+                <h3>Tradução das tags com IA</h3>
+                <p>As tags que o bot marca antes de passar para o atendente estavam em código, sem tradução. Usei IA para traduzir todas e um script para atualizar as operações.</p>
+                <p class="case-papel"><b>Meu papel</b>Tradução com IA e script de atualização.</p>
+                <ul class="case-stack"><li>IA generativa</li><li>Node.js</li></ul>
+            </article>
+
+            <article class="case inclina">
+                <span class="case-tag tag-lideranca">Liderança</span>
+                <h3>Desafios de JavaScript para o time</h3>
+                <p>Exercícios curtos com casos reais de provedor: achar o plano que o cliente escolheu pelo número (map + find), mostrar só os planos acima de 100 Mega (filter), validar respostas com some + split.</p>
+                <p class="case-papel"><b>Meu papel</b>Criação dos desafios e acompanhamento do time.</p>
+                <ul class="case-stack"><li>JavaScript</li><li>Mentoria</li></ul>
+            </article>
+
+            <article class="case inclina">
+                <span class="case-tag tag-lideranca">Liderança</span>
+                <h3>Governança e ferramentas internas</h3>
+                <p>Registro versionado das decisões de arquitetura e de toda alteração em bots. Ferramentas com IA para configurar operações novas, investigar atendimentos e testar bots sem WhatsApp. E rastreamento de tickets para medir FCR.</p>
+                <p class="case-papel"><b>Meu papel</b>Tech lead.</p>
+                <ul class="case-stack"><li>ADR</li><li>FCR</li><li>IA</li></ul>
+            </article>
+        </div>
+    </section>
+
+    <!-- ===================== CONTATO ===================== -->
+    <section id="contato" class="secao contato" data-robo-fala="Me chama!">
+        <div data-camada>
+            <h2>Vamos conversar?</h2>
+            <p class="secao-texto">Quer falar de bots, IA conversacional ou de uma vaga? Me chama no LinkedIn ou por e-mail.</p>
+            <div class="contato-acoes">
+                <a class="botao botao-cheio" href="https://www.linkedin.com/in/regis-keller/" target="_blank" rel="noopener">LinkedIn</a>
+                <a class="botao" href="mailto:regiskeller17@gmail.com">regiskeller17@gmail.com</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="rodape">
+    <p>Regis Keller · Ribeirão Preto, remoto</p>
+    <a href="https://github.com/regiskeller1" target="_blank" rel="noopener">github.com/regiskeller1</a>
+</footer>
+
+<nav class="trilha" id="trilha" aria-label="Partes da página"></nav>
+
+<script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js" integrity="sha384-z+kih++H4MusvnV4RVSUxpzFn/GVoeNl+dnM4RUkmy8lIBvvB4E1q9sINYhS9Bcj" crossorigin="anonymous"></script>
+<script src="js/chat.js"></script>
+<script src="js/flow.js"></script>
+<script src="js/agente-doc.js"></script>
+<script src="js/secoes.js"></script>
+<script src="js/profundidade.js"></script>
+<script src="js/robo.js"></script>
+<script src="js/bit-chat.js"></script>
+<script src="js/rolagem.js"></script>
+<script src="js/narrativa.js"></script>
+<script src="js/comunicacao.js"></script>
+<script src="js/som.js"></script>
+<script src="js/segredos.js"></script>
+<script src="js/cursor.js"></script>
+</body>
+</html>

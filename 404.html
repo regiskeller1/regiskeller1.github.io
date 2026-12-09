@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Página não encontrada | Regis Keller</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0a0d12">
+    <meta name="color-scheme" content="dark">
+    <meta name="darkreader-lock">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230a0d12'/><line x1='10' y1='12' x2='8' y2='4' stroke='%238c98a8' stroke-width='2' stroke-linecap='round'/><line x1='22' y1='12' x2='24' y2='4' stroke='%238c98a8' stroke-width='2' stroke-linecap='round'/><rect x='5' y='11' width='22' height='15' rx='6' fill='%23e9eef5'/><rect x='8' y='14' width='16' height='9' rx='4' fill='%230a0d12'/><rect x='11' y='16' width='3' height='5' rx='1.5' fill='%23ffb000'/><rect x='18' y='16' width='3' height='5' rx='1.5' fill='%23ffb000'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .perdido {
+            min-height: 100vh;
+            min-height: 100svh;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 40px;
+            max-width: var(--largura);
+            margin: 0 auto;
+            padding: 40px 32px;
+        }
+        .perdido-num {
+            display: block;
+            margin-bottom: 18px;
+            font: 500 14px var(--mono);
+            color: var(--ambar);
+        }
+        .perdido h1 { font-size: clamp(36px, 5.6vw, 68px); letter-spacing: -0.03em; }
+        .perdido p { max-width: 460px; margin: 22px 0 34px; color: var(--texto-2); font-size: 18px; }
+
+        .perdido-bit {
+            position: relative;
+            width: 240px;
+            height: 324px;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: pointer;
+            animation: cambalear 1.4s ease-in-out infinite alternate;
+        }
+        .perdido-bit:focus-visible { outline: 3px solid var(--ambar); outline-offset: 8px; border-radius: 40px; }
+        .perdido-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 34px 40px rgba(0, 0, 0, 0.7)); }
+        /* olhos em espiral e boca em "o": o Ping está tonto */
+        .perdido-svg .r-olhos,
+        .perdido-svg .r-boca { opacity: 0; }
+        .perdido-svg .r-olhos-tonto,
+        .perdido-svg .r-boca-o { opacity: 1; }
+        .perdido-svg .r-espiral { animation: girar-olho .9s linear infinite; }
+        .perdido-fala {
+            position: absolute;
+            right: 70%;
+            top: -6px;
+            padding: 9px 15px;
+            background: var(--branco);
+            color: var(--preto);
+            font: 600 14px var(--sans);
+            white-space: nowrap;
+            border-radius: 18px 18px 4px 18px;
+            transition: opacity .2s;
+        }
+
+        @media (max-width: 720px) {
+            .perdido { grid-template-columns: 1fr; text-align: left; padding-top: 72px; }
+            .perdido-bit { order: -1; width: 160px; height: 216px; margin-left: 40px; }
+            .perdido-fala { right: auto; left: 70%; border-radius: 18px 18px 18px 4px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .perdido-bit, .perdido-svg .r-espiral { animation: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="ceu" aria-hidden="true">
+    <div class="estrelas"></div>
+    <div class="estrelas perto"></div>
+    <span class="nebulosa n1"></span>
+    <div class="grao"></div>
+</div>
+
+<main class="perdido">
+    <div>
+        <span class="perdido-num">erro 404 · rota não encontrada</span>
+        <h1>Essa página não existe.</h1>
+        <p>O Ping procurou essa rota em toda a rede e ficou tonto. O endereço pode estar errado ou a página mudou de lugar.</p>
+        <a class="botao botao-cheio" href="/">Voltar para o início</a>
+    </div>
+
+    <button class="perdido-bit" id="perdido-bit" type="button" aria-label="O Ping, tonto de tanto procurar">
+        <span class="perdido-fala" id="perdido-fala" aria-live="polite">Me perdi...</span>
+                        <svg class="perdido-svg" viewBox="0 0 200 270" width="200" height="270" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="r-casco" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#ffffff"/>
+                            <stop offset="0.55" stop-color="#e4e9f0"/>
+                            <stop offset="1" stop-color="#aab3c2"/>
+                        </linearGradient>
+                        <linearGradient id="r-metal" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0" stop-color="#8c97a8"/>
+                            <stop offset="0.5" stop-color="#d6dce6"/>
+                            <stop offset="1" stop-color="#7d8899"/>
+                        </linearGradient>
+                        <linearGradient id="r-visor" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#1a2130"/>
+                            <stop offset="1" stop-color="#06080c"/>
+                        </linearGradient>
+                        <linearGradient id="r-chama" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#ffffff"/>
+                            <stop offset="0.3" stop-color="#ffb000"/>
+                            <stop offset="0.75" stop-color="#8b7bff" stop-opacity="0.6"/>
+                            <stop offset="1" stop-color="#8b7bff" stop-opacity="0"/>
+                        </linearGradient>
+                        <radialGradient id="r-luz" cx="0.5" cy="0.5" r="0.5">
+                            <stop offset="0" stop-color="#ffe1a3"/>
+                            <stop offset="1" stop-color="#ffb000"/>
+                        </radialGradient>
+                        <radialGradient id="r-luz-ia" cx="0.5" cy="0.5" r="0.5">
+                            <stop offset="0" stop-color="#d9d3ff"/>
+                            <stop offset="1" stop-color="#8b7bff"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- propulsor: o sinal saindo por baixo -->
+                    <g class="r-chama">
+                        <path d="M86 196 Q100 266 114 196 Z" fill="url(#r-chama)"/>
+                        <path d="M93 196 Q100 232 107 196 Z" fill="#ffffff" opacity="0.85"/>
+                    </g>
+                    <path d="M82 180 L118 180 L112 198 L88 198 Z" fill="url(#r-metal)"/>
+
+                    <!-- braços: cabos de rede com o conector na ponta -->
+                    <g class="r-braco r-braco-e">
+                        <rect x="14" y="112" width="15" height="44" rx="7.5" fill="url(#r-casco)"/>
+                        <rect x="11" y="152" width="21" height="17" rx="4" fill="#cfd6e0"/>
+                        <path d="M15 164 v4 M19 164 v4 M23 164 v4 M27 164 v4" stroke="#ffb000" stroke-width="1.6"/>
+                    </g>
+                    <g class="r-braco r-braco-d">
+                        <rect x="171" y="112" width="15" height="44" rx="7.5" fill="url(#r-casco)"/>
+                        <rect x="168" y="152" width="21" height="17" rx="4" fill="#cfd6e0"/>
+                        <path d="M172 164 v4 M176 164 v4 M180 164 v4 M184 164 v4" stroke="#ffb000" stroke-width="1.6"/>
+                    </g>
+
+                    <!-- cabeça: o roteador inteiro -->
+                    <g class="r-cabeca">
+                        <!-- antenas: âmbar é o sinal, violeta é a IA -->
+                        <line x1="62" y1="70" x2="48" y2="24" stroke="#b9c2cf" stroke-width="4.5" stroke-linecap="round"/>
+                        <line x1="138" y1="70" x2="152" y2="24" stroke="#b9c2cf" stroke-width="4.5" stroke-linecap="round"/>
+                        <circle class="r-antena" cx="47" cy="19" r="7.5" fill="url(#r-luz)"/>
+                        <circle class="r-antena r-antena-ia" cx="153" cy="19" r="7.5" fill="url(#r-luz-ia)"/>
+
+                        <rect x="28" y="62" width="144" height="122" rx="40" fill="url(#r-casco)"/>
+                        <path d="M44 78 Q100 66 156 78" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.8"/>
+                        <rect x="44" y="86" width="112" height="68" rx="26" fill="url(#r-visor)"/>
+                        <path d="M58 96 Q76 90 96 92" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.22" stroke-linecap="round"/>
+
+                        <g class="r-olhos">
+                            <rect class="r-olho" x="70" y="104" width="16" height="24" rx="8" fill="#ffb000"/>
+                            <rect class="r-olho" x="114" y="104" width="16" height="24" rx="8" fill="#ffb000"/>
+                        </g>
+                        <!-- olhos por emoção -->
+                        <g class="r-olhos-feliz">
+                            <path d="M68 124 Q78 106 88 124" stroke="#ffb000" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+                            <path d="M112 124 Q122 106 132 124" stroke="#ffb000" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+                        </g>
+                        <g class="r-olhos-tonto">
+                            <path class="r-espiral" d="M78 116 m-1.5 0 a1.5 1.5 0 1 1 3 0 a3.5 3.5 0 1 1 -7 0 a5.5 5.5 0 1 1 11 0 a7.5 7.5 0 1 1 -15 0" stroke="#ffb000" stroke-width="2.6" fill="none"/>
+                            <path class="r-espiral" d="M122 116 m-1.5 0 a1.5 1.5 0 1 1 3 0 a3.5 3.5 0 1 1 -7 0 a5.5 5.5 0 1 1 11 0 a7.5 7.5 0 1 1 -15 0" stroke="#ffb000" stroke-width="2.6" fill="none"/>
+                        </g>
+                        <g class="r-olhos-dormindo">
+                            <path d="M68 118 Q78 126 88 118" stroke="#ffb000" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7"/>
+                            <path d="M112 118 Q122 126 132 118" stroke="#ffb000" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7"/>
+                        </g>
+                        <path class="r-boca" d="M91 139 Q100 145 109 139" stroke="#ffb000" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+                        <ellipse class="r-boca-o" cx="100" cy="141.5" rx="4.5" ry="5.5" stroke="#ffb000" stroke-width="3" fill="none"/>
+
+                        <!-- LEDs de status no corpo -->
+                        <g class="r-peito">
+                            <circle cx="78" cy="168" r="3.6" fill="#34d399"/>
+                            <circle cx="92" cy="168" r="3.6" fill="#ffb000"/>
+                            <circle cx="106" cy="168" r="3.6" fill="#8b7bff"/>
+                            <circle cx="120" cy="168" r="3.6" fill="#34d399"/>
+                        </g>
+                    </g>
+                </svg>
+    </button>
+</main>
+
+<script>
+    // clicar no Ping troca a fala
+    (function () {
+        const bit = document.getElementById("perdido-bit");
+        const fala = document.getElementById("perdido-fala");
+        const FALAS = [
+            "Me perdi...",
+            "Dei ping e ninguém respondeu.",
+            "Timeout. Tenta de novo?",
+            "Tenta o botão ali do lado?",
+            "Tô vendo tudo girar."
+        ];
+        let i = 0;
+        bit.addEventListener("click", function () {
+            i = (i + 1) % FALAS.length;
+            fala.style.opacity = 0;
+            setTimeout(function () {
+                fala.textContent = FALAS[i];
+                fala.style.opacity = 1;
+            }, 160);
+        });
+    })();
+</script>
+</body>
+</html>
