@@ -58,7 +58,7 @@
         { nivel: 1, html: chave("stack") + lista(["JavaScript", "Node.js", "APIs REST", "Grafana"]) + p(",") },
         { nivel: 1, html: chave("ia") + lista(["LLM", "NLP", "Claude Code", "MCP"]) + p(",") },
         { nivel: 1, html: chave("premio") + t("Mund IA, 2ª edição") + p(",") },
-        { nivel: 1, html: chave("base") + t("Ribeirão Preto, remoto") },
+        { nivel: 1, html: chave("base") + t("Ribeirão Preto") },
         { nivel: 0, html: p("};") }
     ];
 
