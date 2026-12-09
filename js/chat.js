@@ -2,8 +2,9 @@
 // Demo 1: bot de atendimento da "Fibra Ipê" (provedor fictício)
 // Mostra a conversa, o mapa do fluxo e um log do que acontece por trás.
 // O greeting pergunta o assunto direto e o log compara duas leituras da
-// mesma mensagem: um NLP clássico (frases treinadas) e um LLM com contexto.
-// As duas são regras no navegador que imitam o que eu medi em mensagem real.
+// mesma mensagem: um NLP clássico (frases treinadas) e um classificador com
+// poucos exemplos e contexto, como o Jev que eu propus. As duas são regras no
+// navegador que imitam o que encontrei em mensagem real.
 // =========================================================
 (function () {
     const conversa = document.getElementById("chat-conversa");
@@ -378,7 +379,7 @@
         return melhor;
     }
 
-    // LLM few-shot com structured output: lê a frase inteira e o contexto.
+    // classificador com poucos exemplos e saída em JSON: lê a frase inteira e o contexto.
     const MENU = ["FINANCEIRO", "SUPORTE", "MUDANCA", "ATENDENTE"];
 
     function llm(texto) {
@@ -710,7 +711,7 @@
         const classico = nlpClassico(texto);
         const ia = llm(texto);
         registrar("nlp clássico", classico.intent + " · " + classico.confianca.toFixed(2), "nlp");
-        registrar("llm", ia.intent + " · " + ia.confianca.toFixed(2) + " · " + ia.motivo, "ia");
+        registrar("jev", ia.intent + " · " + ia.confianca.toFixed(2) + " · " + ia.motivo, "ia");
         if (classico.intent !== ia.intent && ia.intent !== "NAO_ENTENDI") {
             avisarRobo({ fala: "O NLP antigo erraria essa!", ms: 1800 });
         }

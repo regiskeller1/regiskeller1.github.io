@@ -89,7 +89,7 @@
                     textos: [sortear([
                         "Por que o roteador foi ao terapeuta? Tinha problemas de conexão.",
                         "Eu ia contar uma piada sobre loop infinito... eu ia contar uma piada sobre loop infinito...",
-                        "O cliente digitou \"1\" e o NLP antigo achou que era reclamação. Hoje o LLM só ri."
+                        "O cliente digitou \"1\" e o NLP antigo achou que era reclamação. Um modelo que lê o contexto só riria."
                     ])]
                 };
             }
@@ -107,11 +107,11 @@
             }
         },
         {
-            chaves: ["llm", "nlp", "intencao", "intencoes", "classifica", "few shot", "ia$", "inteligencia artificial", "gpt", "claude"],
+            chaves: ["llm", "nlp", "intencao", "intencoes", "classifica", "few shot", "jev", "typesafe", "ia$", "inteligencia artificial", "gpt", "claude"],
             resposta: function () {
                 return {
                     textos: [
-                        "IA é o foco dele agora. Ele mediu a troca da classificação de intenções de NLP clássico para LLM em 11.600 mensagens reais de 278 operações.",
+                        "IA é o foco dele agora. Ele analisou 11.600 mensagens reais de 278 operações, achou onde o NLP clássico erra e propôs trocar pelo Jev, da TypeSafe, que classifica com poucos exemplos e lê o contexto.",
                         "E no time ele usa agentes de IA com guardrails: nada vai para produção sem autorização."
                     ],
                     acoes: [guia("Ver a história", "nasce", "Rola devagar que eu conto."), guia("Testar o bot", "demo-loja", "Escreve do seu jeito e olha o log!")]
@@ -179,7 +179,7 @@
             chaves: ["processo", "como ele faz", "como funciona", "etapa", "passo a passo", "historia"],
             resposta: function () {
                 return {
-                    textos: ["Ele lê mensagem real, acha onde o NLP erra, troca por LLM com poucos exemplos, pergunta o assunto logo de cara, põe guardrails e mede tudo. Eu mostro passo a passo."],
+                    textos: ["Ele lê mensagem real, acha onde o NLP erra, propõe um modelo que classifica com poucos exemplos, pergunta o assunto logo de cara, põe guardrails e mede tudo. Eu mostro passo a passo."],
                     acoes: [guia("Me mostra", "nasce", "Rola devagar que eu conto.")]
                 };
             }
@@ -208,7 +208,7 @@
                 return {
                     textos: [
                         "Ele é Tech Lead de chatbots de WhatsApp para centenas de provedores de internet.",
-                        "Hoje o foco é IA: trocar menus e NLP clássico por LLM medindo com mensagem real, e usar agentes de IA no time com segurança."
+                        "Hoje o foco é IA: trocar menus e NLP clássico por modelos que entendem contexto, decidindo com mensagem real, e usar agentes de IA no time com segurança."
                     ],
                     sugestoes: ["O que é o Mund IA?", "Ver uma demo", "Contato"]
                 };

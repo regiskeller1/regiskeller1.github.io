@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Regis Keller, Tech Lead de chatbots e IA conversacional</title>
-    <meta name="description" content="Tech Lead de chatbots de WhatsApp para provedores de internet. LLM no lugar de menu fixo, agentes de IA com guardrails e tudo medido em mensagem real.">
+    <meta name="description" content="Tech Lead de chatbots de WhatsApp para provedores de internet. Do menu fixo à conversa aberta, decidindo com mensagem real, e agentes de IA no time com guardrails.">
     <meta property="og:title" content="Regis Keller, Tech Lead de chatbots e IA conversacional">
     <meta property="og:description" content="Bots de WhatsApp que entendem de primeira. Teste as demos no navegador.">
     <meta property="og:type" content="website">
@@ -211,7 +211,7 @@
         <div class="hero-conteudo">
             <p class="rotulo">Regis Keller · Tech Lead de chatbots</p>
             <h1 id="titulo">Do menu fixo ao <em>“em que posso ajudar?”</em></h1>
-            <p class="hero-texto">Lidero 8 devs nos bots de WhatsApp que atendem e vendem para <strong>centenas de provedores de internet</strong>. Troco menu e NLP clássico por LLM medindo com mensagem real, e coloco agentes de IA no time com guardrails.</p>
+            <p class="hero-texto">Lidero 8 devs nos bots de WhatsApp que atendem e vendem para <strong>centenas de provedores de internet</strong>. Levo o atendimento do menu fixo para a conversa aberta, decidindo com base em mensagem real, e coloco agentes de IA no time com guardrails.</p>
             <div class="hero-acoes">
                 <a class="botao botao-cheio" href="#demos">Testar o bot</a>
                 <a class="botao" href="#cases">Ver os cases</a>
@@ -292,11 +292,11 @@
                     </article>
 
                     <!-- 03 -->
-                    <article class="cena" data-fala="Poucos exemplos!">
+                    <article class="cena" data-fala="Proposta na mesa!">
                         <div class="cena-texto">
                             <span class="cena-num">03</span>
-                            <h3>Troco 3.800 frases por poucos exemplos.</h3>
-                            <p>LLM com few-shot, o contexto da conversa e a resposta em JSON. 31 intenções.</p>
+                            <h3>Proponho trocar 3.800 frases por poucos exemplos.</h3>
+                            <p>O Jev, da TypeSafe: um modelo que classifica com poucos exemplos por intenção, lê o que o bot acabou de perguntar e responde em JSON. DE/PARA das 31 intenções pronto para teste.</p>
                         </div>
                         <div class="cena-visual v-mapa">
                             <svg viewBox="0 0 520 330" aria-hidden="true">
@@ -306,7 +306,7 @@
                                 <path data-em=".54" d="M330 165 C350 165 350 270 370 270"/>
                             </svg>
                             <span class="vbl" data-em="0" style="left:4%;top:41%">Mensagem</span>
-                            <span class="vbl vbl-ia" data-em=".2" style="left:38.5%;top:41%">LLM</span>
+                            <span class="vbl vbl-ia" data-em=".2" style="left:38.5%;top:41%">Jev</span>
                             <span class="vbl" data-em=".4" style="left:71%;top:9%">Suporte</span>
                             <span class="vbl" data-em=".5" style="left:71%;top:41%">Financeiro</span>
                             <span class="vbl" data-em=".6" style="left:71%;top:73%">Vendas</span>
@@ -381,7 +381,7 @@
             <ol class="nasce-linha" id="nasce-linha" aria-hidden="true">
                 <li>Ler</li>
                 <li>Erros</li>
-                <li>LLM</li>
+                <li>Jev</li>
                 <li>Assunto</li>
                 <li>Guardrails</li>
                 <li>Medir</li>
@@ -402,7 +402,7 @@
                 <h3>Bot de atendimento de um provedor</h3>
                 <p>
                     Escreva do seu jeito, como <em>"a net caiu e eu já paguei"</em> ou <em>"mudei de casa"</em>. No log, você vê como
-                    um NLP clássico e um LLM leriam a mesma frase. As duas leituras são regras que imitam o que eu medi em mensagens reais.
+                    um NLP clássico e um classificador com contexto, como o Jev que eu propus, leriam a mesma frase. As duas leituras são regras que imitam o que encontrei em mensagens reais.
                 </p>
             </div>
 
@@ -621,9 +621,9 @@
             <article class="case case-destaque inclina">
                 <span class="case-tag tag-ia">IA</span>
                 <h3>Do menu fixo ao "em que posso ajudar?"</h3>
-                <p>O greeting obrigava o cliente a escolher um perfil e se identificar antes de dizer o que queria. Medi a troca do NLP clássico (cerca de 3.800 frases por intenção) por LLM com few-shot, structured output e contexto em 11.600 mensagens reais de 278 operações e 31 intenções. E o greeting passou a perguntar o assunto direto, com atalho para quem já é conhecido.</p>
-                <p class="case-papel"><b>Meu papel</b>Análise, proposta de migração e desenvolvimento do novo greeting.</p>
-                <ul class="case-stack"><li>LLM</li><li>Few-shot</li><li>Structured output</li><li>NLP</li></ul>
+                <p>O greeting obrigava o cliente a escolher um perfil e se identificar antes de dizer o que queria. Analisei 11.600 mensagens reais de 278 operações e mapeei onde o NLP clássico (cerca de 3.800 frases de treino por intenção) erra: negação, resposta de menu sem contexto e rótulos errados na base. Propus trocar pelo Jev, da TypeSafe, que classifica com poucos exemplos, lê a pergunta do bot e responde em JSON, com o DE/PARA das 31 intenções pronto para teste. E o greeting passou a perguntar o assunto direto, com atalho para quem já é conhecido.</p>
+                <p class="case-papel"><b>Meu papel</b>Análise das mensagens, proposta do Jev e desenvolvimento do novo greeting.</p>
+                <ul class="case-stack"><li>Jev (TypeSafe)</li><li>Few-shot</li><li>NLP</li><li>Análise de dados</li></ul>
                 <a class="case-link" href="#demo-loja">Ver a demo</a>
             </article>
 

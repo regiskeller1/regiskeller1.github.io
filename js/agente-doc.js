@@ -66,13 +66,13 @@
             linhas: [
                 ["-", "bloco greetingMenu", "menu fixo: já sou cliente | ofertas | pedido"],
                 ["+", "bloco askUserIntent", "\"Me conta em poucas palavras: em que posso ajudar?\""],
-                ["+", "script classificarIntencaoJs", "prompt few-shot + saída em JSON"],
-                ["+", "requisição POST /v1/intencao", "modelo LLM, timeout 5s"],
+                ["+", "script classificarIntencaoJs", "exemplos por intenção + saída em JSON"],
+                ["+", "requisição POST /v1/intencao", "classificador de intenção, timeout 5s"],
                 ["~", "condição em checkIntent", "confiança < 0.6 → askUserIntent (máx. 2x)"],
                 ["~", "condição em checkIntent", "contrato relembrado → pula a identificação"]
             ],
             doc: {
-                resumo: "O greeting deixa de mostrar um menu fixo e pergunta o assunto direto. A primeira mensagem do cliente já é classificada por um LLM, e quem já foi identificado pula a etapa do CPF.",
+                resumo: "O greeting deixa de mostrar um menu fixo e pergunta o assunto direto. A primeira mensagem do cliente já é classificada por um modelo de IA, e quem já foi identificado pula a etapa do CPF.",
                 blocos: [
                     ["greetingMenu", "removido", "Menu de perfil com 3 opções. Saía da jornada sempre pelo mesmo caminho."],
                     ["askUserIntent", "novo", "Pergunta aberta. Guarda o texto em userIntentText."],
@@ -86,13 +86,13 @@
                 ],
                 script: {
                     nome: "classificarIntencaoJs",
-                    faz: "Monta o prompt com exemplos curtos de cada intenção e as últimas mensagens da conversa, e lê a resposta em JSON. Se o JSON vier quebrado, trata como baixa confiança.",
+                    faz: "Monta o pedido com exemplos curtos de cada intenção e as últimas mensagens da conversa, e lê a resposta em JSON. Se o JSON vier quebrado, trata como baixa confiança.",
                     entrada: '"a net caiu de novo e eu já paguei"',
                     saida: '{ "intencao": "suporte_sem_conexao", "confianca": 0.93 }'
                 },
                 requisicao: {
                     linha: "POST /v1/intencao",
-                    faz: "Classifica a mensagem com o LLM e devolve a intenção e a confiança.",
+                    faz: "Classifica a mensagem e devolve a intenção e a confiança.",
                     exemplos: [
                         ["200", '{ "intencao": "financeiro_segunda_via", "confianca": 0.94 }'],
                         ["422", '{ "erro": "mensagem_vazia" }'],

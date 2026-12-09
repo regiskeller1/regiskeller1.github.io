@@ -37,7 +37,7 @@
             grupo: "faz", abre: "{", fecha: "},", resumo: "4 coisas",
             filhos: [
                 chave("bots") + t("vendas e atendimento de centenas de provedores no WhatsApp") + p(","),
-                chave("ia") + t("intenções com LLM, few-shot e structured output, medidas em mensagem real") + p(","),
+                chave("ia") + t("11.600 mensagens reais analisadas e o Jev proposto no lugar do NLP clássico") + p(","),
                 chave("agentes") + t("Claude Code no time, com guardrails, skills e testes") + p(","),
                 chave("escala") + t("mudanças em massa com rollout em etapas, backup e reversão")
             ]
