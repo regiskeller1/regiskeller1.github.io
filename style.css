@@ -245,7 +245,7 @@ main { max-width: var(--largura); margin: 0 auto; padding: 0 24px; }
     overflow-x: auto;
 }
 .perfil::after {
-    content: "alex.js";
+    content: "regis.js";
     position: absolute;
     top: 14px;
     right: 18px;
