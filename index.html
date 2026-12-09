@@ -271,7 +271,7 @@
                             <p class="vb" data-em=".28" style="--r:-1deg">1</p>
                             <p class="vb" data-em=".42" style="--r:3deg">mudei de casa, e agora?</p>
                             <p class="vb vb-grita" data-em=".56" style="--r:-2deg">JÁ PAGUEI E CORTARAM</p>
-                            <p class="v-carimbo" data-em=".74">11.600 mensagens · 278 operações</p>
+                            <p class="v-carimbo" data-em=".74">milhares de mensagens · centenas de operações</p>
                         </div>
                     </article>
 
@@ -295,8 +295,8 @@
                     <article class="cena" data-fala="Proposta na mesa!">
                         <div class="cena-texto">
                             <span class="cena-num">03</span>
-                            <h3>Proponho trocar 3.800 frases por poucos exemplos.</h3>
-                            <p>O Jev, da TypeSafe: um modelo que classifica com poucos exemplos por intenção, lê o que o bot acabou de perguntar e responde em JSON. DE/PARA das 31 intenções pronto para teste.</p>
+                            <h3>Proponho trocar milhares de frases por poucos exemplos.</h3>
+                            <p>Um modelo que classifica com poucos exemplos por intenção, lê o que o bot acabou de perguntar e responde em JSON. Todas as intenções mapeadas e prontas para teste.</p>
                         </div>
                         <div class="cena-visual v-mapa">
                             <svg viewBox="0 0 520 330" aria-hidden="true">
@@ -306,7 +306,7 @@
                                 <path data-em=".54" d="M330 165 C350 165 350 270 370 270"/>
                             </svg>
                             <span class="vbl" data-em="0" style="left:4%;top:41%">Mensagem</span>
-                            <span class="vbl vbl-ia" data-em=".2" style="left:38.5%;top:41%">Jev</span>
+                            <span class="vbl vbl-ia" data-em=".2" style="left:38.5%;top:41%">IA</span>
                             <span class="vbl" data-em=".4" style="left:71%;top:9%">Suporte</span>
                             <span class="vbl" data-em=".5" style="left:71%;top:41%">Financeiro</span>
                             <span class="vbl" data-em=".6" style="left:71%;top:73%">Vendas</span>
@@ -339,11 +339,11 @@
                         <div class="cena-texto">
                             <span class="cena-num">05</span>
                             <h3>Guardrails antes de produção.</h3>
-                            <p>Agente de IA ajuda o time todo dia, mas não grava em produção sem autorização, não vaza chave e deixa trilha de tudo.</p>
+                            <p>Agente de IA ajuda o time todo dia, mas mudança sensível só passa com aprovação, credencial não vaza e tudo fica registrado.</p>
                         </div>
                         <div class="cena-visual v-conversa">
-                            <p class="vb vb-dir" data-em="0">agente: vou alterar o bot da operação 112</p>
-                            <p class="vm-bot" data-em=".16">hook: bloqueado · produção sem autorização</p>
+                            <p class="vb vb-dir" data-em="0">agente: vou alterar o fluxo da fatura</p>
+                            <p class="vm-bot" data-em=".16">regra: mudança sensível · precisa de aprovação</p>
                             <p class="vb vb-dir" data-em=".32">agente: rodando em teste primeiro</p>
                             <p class="vm-bot" data-em=".48">teste ok · backup salvo · aguardando aprovação</p>
                             <p class="vc-entrou" data-em=".66"><span>R</span>Regis aprovou a alteração</p>
@@ -360,9 +360,9 @@
                         <div class="cena-visual v-numeros">
                             <p class="vn-grande" data-em="0"><b data-conta="3">0</b><span>dias para zerar os erros 4xx/5xx dos bots</span></p>
                             <div class="vn-barras">
-                                <p data-em=".3" style="--v:1"><span>mensagens reais</span><i></i><b>11.600</b></p>
-                                <p data-em=".42" style="--v:.62"><span>operações</span><i></i><b>278</b></p>
-                                <p data-em=".54" style="--v:.3"><span>intenções</span><i></i><b>31</b></p>
+                                <p data-em=".3" style="--v:1"><span>mensagens reais</span><i></i><b>milhares</b></p>
+                                <p data-em=".42" style="--v:.62"><span>operações</span><i></i><b>centenas</b></p>
+                                <p data-em=".54" style="--v:.3"><span>intenções</span><i></i><b>dezenas</b></p>
                             </div>
                         </div>
                     </article>
@@ -381,7 +381,7 @@
             <ol class="nasce-linha" id="nasce-linha" aria-hidden="true">
                 <li>Ler</li>
                 <li>Erros</li>
-                <li>Jev</li>
+                <li>IA</li>
                 <li>Assunto</li>
                 <li>Guardrails</li>
                 <li>Medir</li>
@@ -402,7 +402,7 @@
                 <h3>Bot de atendimento de um provedor</h3>
                 <p>
                     Escreva do seu jeito, como <em>"a net caiu e eu já paguei"</em> ou <em>"mudei de casa"</em>. No log, você vê como
-                    um NLP clássico e um classificador com contexto, como o Jev que eu propus, leriam a mesma frase. As duas leituras são regras que imitam o que encontrei em mensagens reais.
+                    um NLP clássico e um classificador com poucos exemplos e contexto leriam a mesma frase. As duas leituras são regras que imitam o que encontrei em mensagens reais.
                 </p>
             </div>
 
@@ -588,9 +588,9 @@
                         <div><strong>agente do time</strong><small>Claude Code com guardrails</small></div>
                     </div>
                     <ol class="ctela-conversa">
-                        <li class="cm cm-cliente" data-em="0"><i>Dev</i>Dá para o agente trocar a fraseologia em todas as operações?</li>
-                        <li class="cm cm-eu" data-em=".2" data-atitude="IA com limite claro">Dá. O hook bloqueia produção sem autorização, então ele roda em teste primeiro.</li>
-                        <li class="cm cm-cliente" data-em=".4"><i>Agente</i>Teste ok em 3 operações. Backup salvo. Posso seguir?</li>
+                        <li class="cm cm-cliente" data-em="0"><i>Dev</i>Dá para o agente trocar a fraseologia em todos os bots?</li>
+                        <li class="cm cm-eu" data-em=".2" data-atitude="IA com limite claro">Dá. Mudança assim pede aprovação, então ele roda em teste primeiro.</li>
+                        <li class="cm cm-cliente" data-em=".4"><i>Agente</i>Teste ok em 3 bots. Backup salvo. Posso seguir?</li>
                         <li class="cm cm-eu" data-em=".6" data-atitude="eu aprovo o que vai para produção">Segue em etapas. Se der erro, reverte pelo backup.</li>
                     </ol>
                 </div>
@@ -603,7 +603,7 @@
         <div class="secao-cabeca">
             <h2>Cases</h2>
             <p class="secao-texto">
-                O que eu fiz na Mundiale, sem nenhum dado de cliente. Do agente premiado à migração de ambiente,
+                O que eu já desenvolvi, do agente premiado à migração de ambiente,
                 com o meu papel em cada um.
             </p>
         </div>
@@ -621,16 +621,16 @@
             <article class="case case-destaque inclina">
                 <span class="case-tag tag-ia">IA</span>
                 <h3>Do menu fixo ao "em que posso ajudar?"</h3>
-                <p>O greeting obrigava o cliente a escolher um perfil e se identificar antes de dizer o que queria. Analisei 11.600 mensagens reais de 278 operações e mapeei onde o NLP clássico (cerca de 3.800 frases de treino por intenção) erra: negação, resposta de menu sem contexto e rótulos errados na base. Propus trocar pelo Jev, da TypeSafe, que classifica com poucos exemplos, lê a pergunta do bot e responde em JSON, com o DE/PARA das 31 intenções pronto para teste. E o greeting passou a perguntar o assunto direto, com atalho para quem já é conhecido.</p>
-                <p class="case-papel"><b>Meu papel</b>Análise das mensagens, proposta do Jev e desenvolvimento do novo greeting.</p>
-                <ul class="case-stack"><li>Jev (TypeSafe)</li><li>Few-shot</li><li>NLP</li><li>Análise de dados</li></ul>
+                <p>O greeting obrigava o cliente a escolher um perfil e se identificar antes de dizer o que queria. Analisei milhares de mensagens reais e mapeei onde o NLP clássico, treinado com milhares de frases por intenção, erra: negação, resposta de menu sem contexto e rótulos errados na base. Propus trocar por um modelo que classifica com poucos exemplos, lê a pergunta do bot e responde em JSON, com todas as intenções mapeadas e prontas para teste. E o greeting passou a perguntar o assunto direto, com atalho para quem já é conhecido.</p>
+                <p class="case-papel"><b>Meu papel</b>Análise das mensagens, proposta da troca e desenvolvimento do novo greeting.</p>
+                <ul class="case-stack"><li>IA</li><li>Few-shot</li><li>NLP</li><li>Análise de dados</li></ul>
                 <a class="case-link" href="#demo-loja">Ver a demo</a>
             </article>
 
             <article class="case case-destaque inclina">
                 <span class="case-tag tag-ia">IA</span>
                 <h3>Guardrails para agentes de IA no time</h3>
-                <p>Agentes de IA aceleram o time, mas não podem gravar em produção por engano. Criei hooks que bloqueiam escrita em produção sem autorização, impedem vazamento de chaves, mascaram dados de clientes e registram trilha de auditoria. Mais subagentes de leitura e de execução, skills por tarefa e testes que validam cada uma.</p>
+                <p>Agentes de IA aceleram o time, mas precisam de limites claros. Montei o ambiente do time com regras automáticas que pedem aprovação antes de mudanças sensíveis, protegem credenciais e registram o que o agente fez. Mais subagentes, skills por tarefa e testes que validam cada uma.</p>
                 <p class="case-papel"><b>Meu papel</b>Desenho e implementação do ambiente do time.</p>
                 <ul class="case-stack"><li>Claude Code</li><li>Hooks</li><li>Subagentes</li><li>Testes</li></ul>
             </article>
@@ -638,7 +638,7 @@
             <article class="case inclina">
                 <span class="case-tag tag-escala">Escala</span>
                 <h3>Otimização da base inteira</h3>
-                <p>Refatoramos os fluxos de financeiro, suporte, serviços e identificação para enxugar a fraseologia. Para levar isso a cerca de 2.475 operações, fiz uma ferramenta em Node.js de alteração em massa via API: rollout em etapas, backup automático, DE/PARA, verificação depois de gravar e reversão.</p>
+                <p>Refatoramos os fluxos de financeiro, suporte, serviços e identificação para enxugar a fraseologia. Para levar isso à base inteira, fiz uma ferramenta em Node.js de deploy em massa, com rollout em etapas e rollback.</p>
                 <p class="case-papel"><b>Meu papel</b>Ferramenta de deploy em massa e condução técnica da refatoração.</p>
                 <ul class="case-stack"><li>Node.js</li><li>APIs REST</li><li>Rollout</li></ul>
             </article>

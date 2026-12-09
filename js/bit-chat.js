@@ -107,12 +107,12 @@
             }
         },
         {
-            chaves: ["llm", "nlp", "intencao", "intencoes", "classifica", "few shot", "jev", "typesafe", "ia$", "inteligencia artificial", "gpt", "claude"],
+            chaves: ["llm", "nlp", "intencao", "intencoes", "classifica", "few shot", "ia$", "inteligencia artificial", "gpt", "claude"],
             resposta: function () {
                 return {
                     textos: [
-                        "IA é o foco dele agora. Ele analisou 11.600 mensagens reais de 278 operações, achou onde o NLP clássico erra e propôs trocar pelo Jev, da TypeSafe, que classifica com poucos exemplos e lê o contexto.",
-                        "E no time ele usa agentes de IA com guardrails: nada vai para produção sem autorização."
+                        "IA é o foco dele agora. Ele analisou milhares de mensagens reais, achou onde o NLP clássico erra e propôs trocar por um modelo que classifica com poucos exemplos e lê o contexto.",
+                        "E no time ele usa agentes de IA com guardrails: mudança sensível só passa com aprovação."
                     ],
                     acoes: [guia("Ver a história", "nasce", "Rola devagar que eu conto."), guia("Testar o bot", "demo-loja", "Escreve do seu jeito e olha o log!")]
                 };

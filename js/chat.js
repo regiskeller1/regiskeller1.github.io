@@ -3,7 +3,7 @@
 // Mostra a conversa, o mapa do fluxo e um log do que acontece por trás.
 // O greeting pergunta o assunto direto e o log compara duas leituras da
 // mesma mensagem: um NLP clássico (frases treinadas) e um classificador com
-// poucos exemplos e contexto, como o Jev que eu propus. As duas são regras no
+// poucos exemplos e contexto. As duas são regras no
 // navegador que imitam o que encontrei em mensagem real.
 // =========================================================
 (function () {
@@ -711,7 +711,7 @@
         const classico = nlpClassico(texto);
         const ia = llm(texto);
         registrar("nlp clássico", classico.intent + " · " + classico.confianca.toFixed(2), "nlp");
-        registrar("jev", ia.intent + " · " + ia.confianca.toFixed(2) + " · " + ia.motivo, "ia");
+        registrar("ia", ia.intent + " · " + ia.confianca.toFixed(2) + " · " + ia.motivo, "ia");
         if (classico.intent !== ia.intent && ia.intent !== "NAO_ENTENDI") {
             avisarRobo({ fala: "O NLP antigo erraria essa!", ms: 1800 });
         }
